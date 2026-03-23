@@ -104,7 +104,6 @@ The connector setup requires that you:
 
 - [Launch the EHR connector configuration portal](#launch-the-ehr-connector-configuration-portal)
 - [Enter configuration information](#enter-configuration-information)
-- [Enable SMS notifications (optional)](#enable-sms-notifications-optional)
 - [Approve or view the configuration](#approve-or-view-the-configuration)
 - [Review and finish the configuration](#review-and-finish-the-configuration)
 
@@ -130,60 +129,6 @@ Next, to set up the integration, your Microsoft 365 admin completes following st
 1. Adds the username of the Epic customer analyst who will be approving the configuration in a later step.
 
     :::image type="content" source="media/ehr-connector-epic-configure.png" alt-text="Screenshot of the Configuration page, showing the approver being added." lightbox="media/ehr-connector-epic-configure.png":::
-
-### Enable SMS notifications (optional)
-
-> [!NOTE]
-> SMS notifications is currently only available in the United States. We're working on making this feature available in other regions in future releases of Teams and will update this article when available.
-
-Complete this step if your organization wants Microsoft to manage SMS notifications for your patients. When you enable SMS notifications, your patients will receive confirmation and reminder messages for scheduled appointments.
-
-To enable SMS notifications, your Microsoft 365 admin completes the following steps:
-
-1. On the SMS notifications page, select both consent checkboxes to:
-
-    - Allow Microsoft to send SMS notifications to patients on behalf of your organization.
-    - Acknowledge that you'll ensure attendees have consented to send and receive SMS messages.
-
-    :::image type="content" source="media/ehr-connector-epic-sms-notifications.png" alt-text="Screenshot of the SMS notifications page, showing consent check boxes and the option to generate a phone number." lightbox="media/ehr-connector-epic-sms-notifications.png":::
-
-2. Under **Your phone numbers**, select **Generate a new phone number** to generate a phone number for your organization. Doing this starts the process to request and generate a new phone number. This process might take up to 2 minutes to complete.
-
-    After the phone number is generated, it's displayed on the screen. This number is used to send SMS confirmations and reminders to your patients. The number has been provisioned but isn’t linked to the FHIR base URL yet. You do that in the next step.
-
-    :::image type="content" source="media/ehr-connector-epic-phone-number.png" alt-text="Screenshot showing an example of the phone number that's generated." lightbox="media/ehr-connector-epic-phone-number.png":::
-
-    Choose **Done**, and then select **Next**.
-
-3. Some telephone carriers now [require unverified toll numbers to be verified](/azure/communication-services/concepts/sms/sms-faq#sms-to-us-phone-numbers). This requirement became effective October 1, 2022. Some carriers are following this more strictly than others.
-
-    You'll need to [register your generated phone number in this form](https://forms.office.com/pages/responsepage.aspx?id=v4j5cvGGr0GRqy180BHbR0NW3g8C-tRNlyVpwWkCiS1UOEFCVTRHSFMwRk9BVTg3MVdZQlVCNEI4SS4u). This ensures none of your SMS messages will be blocked when sent to US phone numbers.
-
-4. To link the phone number to a FHIR base URL, under **Phone number** in the **SMS configuration** section, select the number. Do this for each FHIR base URL for which you want to enable SMS notifications.
-
-    :::image type="content" source="media/ehr-connector-epic-link-phone-number.png" alt-text="Screenshot showing how to link a phone number to a FHIR base URL." lightbox="media/ehr-connector-epic-link-phone-number.png":::
-
-    If you’re configuring the connector for the first time, you’ll see the FHIR base URL that was entered in the earlier step. The same phone number can be linked to multiple FHIR base URLs, which means that patients will receive SMS notifications from the same phone number for different organizations and/or departments.
-
-5. Select **SMS setup** next to each FHIR base URL to set up the types of SMS notifications to send to your patients.
-
-    :::image type="content" source="media/ehr-connector-epic-sms-setup.png" alt-text="Screenshot showing SMS setup settings." lightbox="media/ehr-connector-epic-sms-setup.png":::
-
-    - **Confirmation SMS**: Notifications are sent to patients when an appointment is scheduled, updated, or canceled in the EHR system.
-    - **Reminder SMS**: Notifications are sent to patients according to the time interval you specify and the scheduled time of the appointment.
-
-    Choose **Save**.
-
-6. Select **Upload certificate** to upload a public key certificate. You must upload a Base64 encoded (public key only) .cer certificate for each environment.
-
-    A public key certificate is required to receive appointment information for sending SMS notifications. The certificate is needed to verify that the incoming information is from a valid source.
-
-    When the connector is used to send SMS reminders, the patient’s phone number is sent by Epic in an HL7v2 payload when appointments are created in Epic. These numbers are stored for each appointment in your organization’s geography and are retained until the appointment takes place. To learn more about how to configure HL7v2 messages, see the [Epic-Microsoft Teams Telehealth Integration Guide](https://galaxy.epic.com/Search/GetFile?Url=1!68!100!100100357).
-
-    Choose **Next**.
-
-> [!NOTE]
-> At any time, your Microsoft 365 admin can update any of the SMS settings. Keep in mind that changing settings might result in a stoppage of SMS service. For more information about how to view SMS reports, see [Teams EHR connector Virtual Appointments report](ehr-connector-report.md).
 
 ### Approve or view the configuration
 
